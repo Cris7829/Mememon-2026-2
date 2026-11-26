@@ -23,6 +23,8 @@ class Thieve_Factory extends Abstract_Character_Factory:
       x.get_inventory += y.Create()
 
     if armament.isDefined then
-      x.Do(Equip_Weapon(), armament.get.Create())
+      val w = armament.get.Create()
+      x.get_inventory += w
+      x.Do(Equip_Weapon(), w)
 
     x
