@@ -3,14 +3,17 @@ package controller
 import Combat_Sistem.*
 import Entities.*
 
+
 import scala.collection.mutable
 import scala.collection.mutable.ListBuffer
 import Panel.*
 import Actions.Action
 import Action_Sistem.Target
 import Exceptions.*
-
 import DesignPatterns.Observer
+
+import Usable_Factories.*
+import Units_Player_Factories.*
 
 
 /** The GameController is a class that it keeps track of the state of the game.
@@ -405,3 +408,40 @@ class GameController extends Observer:
         last_error = Some(e.getMessage)
         println(s"Action failed: ${e.getMessage}")
         default
+
+
+
+  private var enemy_factory: Enemy_Factory  = Enemy_Factory()
+
+
+  private var character_factory: Option[Abstract_Character_Factory] = None
+
+
+  def set_enemy_factory(f: Enemy_Factory): scala.Unit = enemy_factory = f
+
+
+  def set_character_factory(f: Abstract_Character_Factory): scala.Unit =
+    character_factory = Some(f)
+
+
+
+  def create_enemy(): Enemy =
+    val e = Enemy_Factory().Create()
+    add_enemies(e)
+    e
+
+
+  def create_character(player: Players): Option[Character] =
+    character_factory.map(f =>
+      val c = f.Create()
+      add_units_to_player(player, c)
+      c)
+
+
+  def create_player(f: Player_Factory): Players =
+    val p = f.Create()
+    add_players(p)
+    p
+
+
+
