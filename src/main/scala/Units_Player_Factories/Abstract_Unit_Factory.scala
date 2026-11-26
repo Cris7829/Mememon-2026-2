@@ -19,7 +19,6 @@ abstract class Abstract_Unit_Factory extends Unit_Factory:
   
   protected var armament: Option[Armament_Factory] = None
   
-  protected var inventory: ListBuffer[Usable_Factory] = ListBuffer()
   
   
   def set_name(x: String): scala.Unit =
