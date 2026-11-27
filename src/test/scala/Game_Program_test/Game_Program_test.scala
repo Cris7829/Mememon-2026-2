@@ -7,6 +7,8 @@ import Entities.*
 import Usable.*
 import Actions.*
 import Panel.*
+import Units_Player_Factories.*
+import scala.util.Random
 
 
 class Game_Program_test extends FunSuite:
@@ -354,4 +356,98 @@ class Game_Program_test extends FunSuite:
     controller.add_players(player)
     controller.Start_Game()
     assertEquals(controller.get_who_won, Some(true))
+
+  test("create_default_enemy creates an enemy with the default stats and adds it to the game"):
+    val e = controller.create_default_enemy()
+    assertEquals(e.name, "Enemy")
+    assertEquals(e.get_attack, 25)
+    assert(controller.get_enemies_list().contains(e))
+    assertEquals(e.getter_observer(), Some(controller))
+
+  test("create_default_enemy does not use the enemy factory of the controller"):
+    val f = Enemy_Factory()
+    f.set_name("Orc")
+    controller.set_enemy_factory(f)
+    assertEquals(controller.create_default_enemy().name, "Enemy")
+
+  test("create_enemy uses the enemy factory of the controller"):
+    val f = Enemy_Factory()
+    f.set_name("Orc")
+    f.set_attack(40)
+    controller.set_enemy_factory(f)
+    val e = controller.create_enemy()
+    assertEquals(e.name, "Orc")
+    assertEquals(e.get_attack, 40)
+    assert(controller.get_enemies_list().contains(e))
+
+  test("create_default_character creates a character of the given factory and adds it to the player"):
+    controller.add_players(player)
+    val c = controller.create_default_character(Black_Mage_Factory(), player)
+    assertEquals(c.name, "Black Mage")
+    assertEquals(controller.get_owners(c), player)
+    assert(player.get_List_Units.contains(c))
+
+  test("create_character uses a Knight_Factory by default"):
+    controller.add_players(player)
+    val c = controller.create_character(player)
+    assertEquals(c.name, "Knight")
+    assertEquals(controller.get_owners(c), player)
+
+  test("create_character uses the character factory of the controller"):
+    controller.add_players(player)
+    val f = White_Mage_Factory()
+    f.set_name("Gandalf")
+    controller.set_character_factory(f)
+    val c = controller.create_character(player)
+    assertEquals(c.name, "Gandalf")
+    assert(player.get_List_Units.contains(c))
+
+  test("create_player creates a player with its characters and adds it to the game"):
+    val f = Player_Factory()
+    f.set_name("Gary")
+    f.add_character_factory(Knight_Factory())
+    f.add_character_factory(Archer_Factory())
+    val p = controller.create_player(f)
+    assertEquals(p.name, "Gary")
+    assert(controller.get_players_list().contains(p))
+    assertEquals(controller.get_owners.size, 2)
+
+  test("Units created after the game starts are not added to the game"):
+    start_basic_game()
+    val e = controller.create_enemy()
+    assert(!controller.get_enemies_list().contains(e))
+    assert(controller.get_last_error.get.contains("phase"))
+    val c = controller.create_character(player)
+    assert(!controller.get_owners.contains(c))
+
+  test("generate_random_player creates a player with n characters and adds it to the game"):
+    controller.set_random(Random(42))
+    val p = controller.generate_random_player("Ash", 3)
+    assertEquals(p.get_List_Units.size, 3)
+    assert(controller.get_players_list().contains(p))
+    assert(p.get_List_Units.forall(c => Random_Class(80, 120).contains(c.get_health)))
+    assert(p.get_List_Units.forall(c => controller.get_owners(c) == p))
+
+  test("generate_random_enemies creates n enemies with stats inside the ranges"):
+    controller.set_random(Random(42))
+    val enemies = controller.generate_random_enemies(4)
+    assertEquals(enemies.size, 4)
+    assert(enemies.forall(controller.get_enemies_list().contains))
+    assert(enemies.forall(e => Random_Class(15, 30).contains(e.get_attack)))
+
+  test("The same seed generates the same enemies"):
+    controller.set_random(Random(7))
+    val a = controller.generate_random_enemies(3).map(e => (e.get_health, e.get_attack))
+    val other = GameController()
+    other.set_random(Random(7))
+    val b = other.generate_random_enemies(3).map(e => (e.get_health, e.get_attack))
+    assertEquals(a, b)
+
+  test("A randomly generated game can be started and played"):
+    controller.set_random(Random(3))
+    controller.generate_random_player("Ash", 2)
+    controller.generate_random_enemies(2)
+    controller.Start_Game()
+    assert(controller.get_who_turn.isDefined)
+    assertEquals(controller.get_who_won, None)
 
