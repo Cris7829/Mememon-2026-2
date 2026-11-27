@@ -25,7 +25,8 @@ abstract class Abstract_Armament_Factory extends Armament_Factory:
     name = x
 
   /** A setter for the "attack_points" variable.
-   *
+   * 
+   * If the given value is below cero, the method does nothing.
    * @param x An Int with the new amount.
    * */
   def set_attack_points(x: Int): scala.Unit =
@@ -33,7 +34,8 @@ abstract class Abstract_Armament_Factory extends Armament_Factory:
       attack_points = x
 
   /** A setter for the "weight" variable.
-   *
+   * 
+   * If the given value is below cero, the method does nothing.
    * @param x An Int with the new amount.
    * */
   def set_weight(x: Int): scala.Unit =
