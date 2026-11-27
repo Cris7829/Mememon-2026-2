@@ -126,6 +126,8 @@ class GameController extends Observer:
     who_won = None
     last_error = None
     state = new Start_Phase
+    enemy_factory = Enemy_Factory()
+    character_factory = Knight_Factory()
 
 
   /** Get Some(Unity), if there is a Unity that needs to play his turn, otherwise returns None.
@@ -413,11 +415,11 @@ class GameController extends Observer:
    * */
   private var enemy_factory: Enemy_Factory = Enemy_Factory()
 
-  /** A variable Option type for a Character factory.
+  /** A variable for a Character factory.
    *
-   * By default, is set as None.
+   * By default, is set as a Knight_Factory().
    * */
-  private var character_factory: Option[Abstract_Character_Factory] = None
+  private var character_factory: Abstract_Character_Factory = Knight_Factory()
 
   /** Set the given Enemy_Factory into the enemy_factory variable.
    *
@@ -430,7 +432,7 @@ class GameController extends Observer:
    * @param f A character factory.
    * */
   def set_character_factory(f: Abstract_Character_Factory): scala.Unit =
-    character_factory = Some(f)
+    character_factory = f
 
 
   /** Creates an Enemy using the default variables.
@@ -469,7 +471,7 @@ class GameController extends Observer:
    * @return The created Character.
    */
   def create_character(player: Players): Character =
-     val c = character_factory.get.Create()
+     val c = character_factory.Create()
      add_units_to_player(player, c)
      c
 
