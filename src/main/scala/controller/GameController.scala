@@ -3,7 +3,7 @@ package controller
 import Combat_Sistem.*
 import Entities.*
 
-
+import scala.util.Random
 import scala.collection.mutable
 import scala.collection.mutable.ListBuffer
 import Panel.*
@@ -11,9 +11,7 @@ import Actions.Action
 import Action_Sistem.Target
 import Exceptions.*
 import DesignPatterns.Observer
-
-import Usable_Factories.*
-import Units_Player_Factories.*
+import Units_Player_Factories.{Player_Factory, *}
 
 
 /** The GameController is a class that it keeps track of the state of the game.
@@ -409,39 +407,102 @@ class GameController extends Observer:
         println(s"Action failed: ${e.getMessage}")
         default
 
+  /** A variable for an enemy_factory.
+   *
+   * By default, is set as a default Enemy_Factory.
+   * */
+  private var enemy_factory: Enemy_Factory = Enemy_Factory()
 
-
-  private var enemy_factory: Enemy_Factory  = Enemy_Factory()
-
-
+  /** A variable Option type for a Character factory.
+   *
+   * By default, is set as None.
+   * */
   private var character_factory: Option[Abstract_Character_Factory] = None
 
-
+  /** Set the given Enemy_Factory into the enemy_factory variable.
+   *
+   * @param f An enemy factory.
+   * */
   def set_enemy_factory(f: Enemy_Factory): scala.Unit = enemy_factory = f
 
-
+  /** Set the given Abstract_Character_Factory into the character_factory variable.
+   *
+   * @param f A character factory.
+   * */
   def set_character_factory(f: Abstract_Character_Factory): scala.Unit =
     character_factory = Some(f)
 
 
-
+  /** Creates an Enemy using the default variables.
+   *
+   * @return The Enemy created.
+   * */
   def create_enemy(): Enemy =
     val e = Enemy_Factory().Create()
     add_enemies(e)
     e
 
-
+  /** Creates a Character using the default variables and adds it into the given player's list.
+   *
+   * @param player The Players class that will be added the created Character into it's list.
+   * @return The Character created.
+   * */
   def create_character(player: Players): Option[Character] =
     character_factory.map(f =>
       val c = f.Create()
       add_units_to_player(player, c)
       c)
 
-
+  /** Creates the given Player_Factory and adds it into the Game_Controller's players list.
+   *
+   * @param f The Player_Factory.
+   * @return The Players class created.
+   * */
   def create_player(f: Player_Factory): Players =
     val p = f.Create()
     add_players(p)
     p
 
+
+  /** Variable with the Random class the functionality created by scala to implement random numbers.*/
+  private var random: Random = Random()
+
+  /** Setter for the random variable.
+   *
+   * @param r The new Random class.
+   * */
+  def set_random(r: Random): scala.Unit = random = r
+
+  /** Creates a player with the given number of characters and adds it to the game.
+   *
+   * Each character has a random class (Knight, Archer, Thief, Black Mage or White Mage), chosen
+   * with the random generator of the controller, and random stats within the ranges of its factory.
+   *
+   * @param name The name of the player.
+   * @param n The number of characters of the player.
+   * @return The created player.
+   */
+  def generate_random_player(name: String, n: Int): Players =
+    val p = Players(name)
+    val character_classes: List[Abstract_Character_Factory]= List(Knight_Factory(), Archer_Factory(), Thieve_Factory(), Black_Mage_Factory(), White_Mage_Factory())
+    for _ <- 1 to n do
+      val f = character_classes(random.nextInt(character_classes.size))
+      f.randomize(random)
+      p.add_units(f.Create())
+    add_players(p)
+    p
+
+  /** Creates the given number of enemies with random stats and adds them to the game.
+   *
+   * Before creating each enemy, the enemy factory is randomized with the random generator of the
+   * controller, so every enemy has different stats within the ranges of the factory.
+   *
+   * @param n The number of enemies.
+   * @return The list of created enemies.
+   */
+  def generate_random_enemies(n: Int): List[Enemy] =
+    (1 to n).toList.map(_ =>
+      enemy_factory.randomize(random)
+      create_enemy())
 
 
