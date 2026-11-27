@@ -5,6 +5,8 @@ import Entities.Character
 /** A Class representing the factory of the Bow class.
  *
  * In the method Create, created the class, and takes the variables as parameter.
+ * 
+ * @constructor creates a factory that have the default values in the variables.
  * */
 class Bow_Factory extends Abstract_Armament_Factory:
 

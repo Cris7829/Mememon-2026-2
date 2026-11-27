@@ -5,6 +5,8 @@ import Usable.*
 /** A Class representing the factory of the Wand class.
  *
  * In the method Create, created the class, and takes the variables as parameter.
+ * 
+ * @constructor creates a factory that have the default values in the variables.
  * */
 class Wand_Factory extends Abstract_Magic_Armament_Factory:
   /** A variable for the name of the Wand that will be created.

@@ -9,6 +9,8 @@ class Cane_Factory extends Abstract_Magic_Armament_Factory:
   /** A variable for the name of the Armament that will be created.
    *
    * By default, it's set as "Cane".
+   * 
+   * @constructor creates a factory that have the default values in the variables.
    * . */
   protected var name: String = "Cane"
   /** A variable for the amount of attack points of the Cane that will be created.

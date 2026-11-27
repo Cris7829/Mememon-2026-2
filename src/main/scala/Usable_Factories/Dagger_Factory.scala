@@ -4,6 +4,7 @@ import Usable.*
 /** A Class representing the factory of the Dagger class.
  *
  * In the method Create, created the class, and takes the variables as parameter.
+ * @constructor creates a factory that have the default values in the variables.
  * */
 class Dagger_Factory extends Abstract_Armament_Factory:
   /** A variable for the name of the Armament that will be created.

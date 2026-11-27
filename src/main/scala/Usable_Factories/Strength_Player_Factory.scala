@@ -4,6 +4,7 @@ import Usable.*
 /** A Class representing the factory of the Strength_Player potion class.
  *
  * In the method Create, created the class, and takes the name variable as parameter.
+ * @constructor creates a factory that have the default values in the variables.
  * */
 class Strength_Player_Factory extends Abstract_Potion_Factory:
   /** A variable for the name of the Strength_Player potion that will be created.
