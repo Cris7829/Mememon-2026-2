@@ -437,21 +437,41 @@ class GameController extends Observer:
    *
    * @return The Enemy created.
    * */
-  def create_enemy(): Enemy =
+  def create_default_enemy(): Enemy =
     val e = Enemy_Factory().Create()
     add_enemies(e)
     e
 
-  /** Creates a Character using the default variables and adds it into the given player's list.
+  /** Creates an enemy with the current enemy factory of the controller and adds it to the game.
+   * The enemy has the stats configured in that factory.
    *
-   * @param player The Players class that will be added the created Character into it's list.
-   * @return The Character created.
-   * */
-  def create_character(player: Players): Option[Character] =
-    character_factory.map(f =>
-      val c = f.Create()
-      add_units_to_player(player, c)
-      c)
+   * @return The created enemy.
+   */
+  def create_enemy(): Enemy =
+    val e = enemy_factory.Create()
+    add_enemies(e)
+    e
+
+  /** Creates a character with the default stats of the given factory and adds it to the given player.
+   *
+   * @param f The factory of the class of the Character, with its default stats.
+   * @param player The Player.
+   * @return The created Character.
+   */
+  def create_default_character(f: Abstract_Character_Factory, player: Players): Character =
+    val c = f.Create()
+    add_units_to_player(player, c)
+    c
+
+  /** Creates a Character with the current character factory of the controller and adds it to the given player.
+   *
+   * @param player The Player
+   * @return The created Character.
+   */
+  def create_character(player: Players): Character =
+     val c = character_factory.get.Create()
+     add_units_to_player(player, c)
+     c
 
   /** Creates the given Player_Factory and adds it into the Game_Controller's players list.
    *
