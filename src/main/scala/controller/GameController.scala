@@ -12,7 +12,7 @@ import Action_Sistem.Target
 import Exceptions.*
 import DesignPatterns.Observer
 import Units_Player_Factories.*
-
+import Usable_Factories.*
 
 /** The GameController is a class that it keeps track of the state of the game.
  *
@@ -74,7 +74,7 @@ class GameController extends Observer with Unit_Factory_Client:
    * @return the variable.
    * */
   def get_who_won: Option[Boolean] = who_won
-  
+
 
   /** Getter for the last error variable.
    *
@@ -197,7 +197,7 @@ class GameController extends Observer with Unit_Factory_Client:
    *
    * @param r The new Random class.
    * */
-  def set_random(r: Random): scala.Unit = random = r    
+  def set_random(r: Random): scala.Unit = random = r
 
   /** Delegates to the current phase of the game: it sends the information
    * of the GameController into the current state that is on and the player that is trying to be added.
@@ -330,7 +330,7 @@ class GameController extends Observer with Unit_Factory_Client:
     remove_Unit_panel(x)
     remove_enemy(x)
     verify_end()
-  
+
 
   /** It checks if the enemies or the player's unit lists for every player are empty.
    *
@@ -349,7 +349,7 @@ class GameController extends Observer with Unit_Factory_Client:
       else if players_list.forall(_.get_List_Units.isEmpty) then
         who_won = Some(false)
         set_state(new Final_Phase)
-        println("Game over: the players won")
+        println("Game over: the enemies won")
 
 
   /** It changes the actual state variable of the GameProgram for the given one.
@@ -446,7 +446,7 @@ class GameController extends Observer with Unit_Factory_Client:
         last_error = Some(e.getMessage)
         println(s"Action failed: ${e.getMessage}")
         default
-  
+
   /** Creates an Enemy using the default variables.
    *
    * @return The Enemy created.
@@ -496,12 +496,13 @@ class GameController extends Observer with Unit_Factory_Client:
     val p = f.Create()
     add_players(p)
     p
-  
 
-  /** Creates a player with the given number of characters and adds it to the game.
+
+  /** Creates a player with the given number of random characters and adds it to the game.
    *
-   * Each character has a random class (Knight, Archer, Thief, Black Mage or White Mage), chosen
-   * with the random generator of the controller, and random stats within the ranges of its factory.
+   * The class of each character is chosen with the random generator of the controller, and the
+   * character is created with Create_randomize of its factory, so it has random stats, a random
+   * allowed weapon and random potions.
    *
    * @param name The name of the player.
    * @param n The number of characters of the player.
@@ -509,25 +510,40 @@ class GameController extends Observer with Unit_Factory_Client:
    */
   def generate_random_player(name: String, n: Int): Players =
     val p = Players(name)
-    val character_classes: List[Abstract_Character_Factory]= List(Knight_Factory(), Archer_Factory(), Thieve_Factory(), Black_Mage_Factory(), White_Mage_Factory())
     for _ <- 1 to n do
       val f = character_classes(random.nextInt(character_classes.size))
-      f.randomize(random)
-      p.add_units(f.Create())
+      p.add_units(f.Create_randomize(random))
     add_players(p)
     p
 
-  /** Creates the given number of enemies with random stats and adds them to the game.
+  /** Creates the given number of random enemies with the enemy factory and adds them to the game.
    *
-   * Before creating each enemy, the enemy factory is randomized with the random generator of the
-   * controller, so every enemy has different stats within the ranges of the factory.
+   * Each enemy is created with Create_randomize of the enemy factory, so it has random stats.
    *
    * @param n The number of enemies.
    * @return The list of created enemies.
    */
   def generate_random_enemies(n: Int): List[Enemy] =
     (1 to n).toList.map(_ =>
-      enemy_factory.randomize(random)
-      create_enemy())
+      val e = enemy_factory.Create_randomize(random)
+      add_enemies(e)
+      e)
+
+  /** The factories of every character class, used to create random characters. */
+  private val character_classes: List[Abstract_Character_Factory] =
+    List(Knight_Factory(), Archer_Factory(), Thieve_Factory(), Black_Mage_Factory(), White_Mage_Factory())
 
 
+  /** Initializes a random game: creates both sides with their resources.
+   *
+   * The number of characters (between 1 and 4) and of enemies (between 1 and 5) is chosen with the
+   * random generator of the controller. Every unit is created with Create_randomize, so it has random
+   * stats.
+   *
+   * It only works in the start phase, before the game begins.
+   *
+   * @param s The name of the player.
+   */
+  def generate_random_game(s: String): scala.Unit =
+    generate_random_player(s, Random_Class(1, 4).roll(random))
+    generate_random_enemies(Random_Class(1, 5).roll(random))
