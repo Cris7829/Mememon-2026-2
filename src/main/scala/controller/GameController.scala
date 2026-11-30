@@ -11,7 +11,7 @@ import Actions.Action
 import Action_Sistem.Target
 import Exceptions.*
 import DesignPatterns.Observer
-import Units_Player_Factories.{Player_Factory, *}
+import Units_Player_Factories.*
 
 
 /** The GameController is a class that it keeps track of the state of the game.

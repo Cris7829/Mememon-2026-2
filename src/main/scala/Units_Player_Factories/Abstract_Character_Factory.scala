@@ -8,7 +8,7 @@ import Usable_Factories.*
 
 
 /** An abstract class for any factories that creates any Character class.*/
-abstract class Abstract_Character_Factory extends Abstract_Unit_Factory:
+abstract class Abstract_Character_Factory extends Abstract_Unit_Factory with Usable_Factories_Client:
 
    /** A variable for the inventory of the Character that will be created.
     *
