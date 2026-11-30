@@ -49,10 +49,19 @@ class Start_Phase extends Template_Phase:
 
   /** Called by the GameController, which delegates to its current phase: it calls the method design
    * to start the game in the GameController.
+   * 
+   * 
+   * If the enemies list of the GameController is Empty, generates a random Enemy and adds it to the list. 
+   * If the players list of the GameController is Empty, generates a random PLayer with 1 random 
+   * Character and adds it to the list.
    *
    * @param z the GameController that his method will be called.
    *
    * */
- override def Start_Game(z: GameController): scala.Unit =
-    z.begin_game()
+ override def Start_Game(z: GameController): scala.Unit =   
+   if z.get_enemies_list().isEmpty then  
+     z.generate_random_enemies(1)
+   if z.get_players_list().isEmpty then
+     z.generate_random_player("Cris",1)
+   z.begin_game()
 
