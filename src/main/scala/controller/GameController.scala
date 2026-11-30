@@ -186,7 +186,7 @@ class GameController extends Observer with Unit_Factory_Client:
      * */
   def set_enemy_factory(f: Enemy_Factory): scala.Unit = enemy_factory = f
 
-    /** Set the given Abstract_Character_Factory into the character_factory variable.
+    /** Set the given Characters_Factories into the character_factory variable.
      *
      * @param f A character factory.
      * */
