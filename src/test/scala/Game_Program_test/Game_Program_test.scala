@@ -461,3 +461,43 @@ class Game_Program_test extends FunSuite:
     assert(controller.get_who_turn.isDefined)
     assertEquals(controller.get_who_won, None)
 
+
+  test("generate_random_player gives every character an allowed weapon"):
+    controller.set_random(Random(42))
+    val p = controller.generate_random_player("Ash", 10)
+    assert(p.get_List_Units.forall(_.get_weapon.isDefined))
+    assertEquals(controller.get_last_error, None)
+
+  test("generate_random_game creates both sides with a random number of units"):
+    controller.set_random(Random(3))
+    controller.generate_random_game("Ash")
+    assertEquals(controller.get_players_list().size, 1)
+    assertEquals(controller.get_players_list().head.name, "Ash")
+    assert(Random_Class(1, 4).contains(controller.get_players_list().head.get_List_Units.size))
+    assert(Random_Class(1, 5).contains(controller.get_enemies_list().size))
+
+  test("A game created with generate_random_game can be started"):
+    controller.set_random(Random(11))
+    controller.generate_random_game("Ash")
+    controller.Start_Game()
+    assert(controller.get_who_turn.isDefined)
+    assertEquals(controller.get_who_won, None)
+
+  test("generate_random_game does nothing after the game started"):
+    start_basic_game()
+    controller.generate_random_game("Gary")
+    assertEquals(controller.get_players_list().size, 1)
+    assertEquals(controller.get_enemies_list().size, 1)
+    assert(controller.get_last_error.get.contains("phase"))
+
+  test("When the enemies win, the end message is printed"):
+    start_basic_game()
+    val out = java.io.ByteArrayOutputStream()
+    Console.withOut(out)(knight.set_health(0))
+    assert(out.toString.contains("the enemies won"))
+
+  test("When the players win, the end message is printed"):
+    start_basic_game()
+    val out = java.io.ByteArrayOutputStream()
+    Console.withOut(out)(enemy.set_health(0))
+    assert(out.toString.contains("the players won"))

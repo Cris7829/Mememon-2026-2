@@ -219,3 +219,48 @@ class Unit_Factories_test extends FunSuite:
     player_f.remove_character_factory(knight_f)
     player_f.remove_character_factory(thieve_f)
     assertEquals(player_f.Create().get_List_Units.size, 1)
+
+  test("Every allowed armament can be equipped by its character"):
+    for f <- List(knight_f, archer_f, thieve_f, black_f, white_f) do
+      for w <- f.allowed_armaments do
+        f.set_armament(w)
+        assert(f.Create().get_weapon.isDefined)
+
+  test("Create_randomize creates a character with stats inside the ranges, a weapon and at most 2 potions"):
+    val k = knight_f.Create_randomize(Random(42))
+    assert(Random_Class(80, 120).contains(k.get_health))
+    assert(Random_Class(5, 15).contains(k.get_defense))
+    assert(Random_Class(8, 20).contains(k.get_weight))
+    assert(k.get_weapon.isDefined)
+    assert(k.get_inventory.size <= 2)
+
+  test("Create_randomize works for every character class"):
+    val r = Random(1)
+    for f <- List(knight_f, archer_f, thieve_f, black_f, white_f) do
+      for _ <- 1 to 5 do
+        assert(f.Create_randomize(r).get_weapon.isDefined)
+
+  test("Create_randomize does not accumulate potions between calls"):
+    val r = Random(2)
+    for _ <- 1 to 20 do
+      assert(knight_f.Create_randomize(r).get_inventory.size <= 2)
+
+  test("Create_randomize replaces the inventory set before"):
+    knight_f.add_to_inventory(Healing_Factory())
+    knight_f.add_to_inventory(Healing_Factory())
+    knight_f.add_to_inventory(Healing_Factory())
+    assert(knight_f.Create_randomize(Random(4)).get_inventory.size <= 2)
+
+  test("Create_randomize creates an enemy with stats inside the ranges"):
+    val e = enemy_f.Create_randomize(Random(42))
+    assert(Random_Class(15, 30).contains(e.get_attack))
+    assert(Random_Class(80, 120).contains(e.get_health))
+    assert(Random_Class(5, 15).contains(e.get_defense))
+
+  test("The same seed creates the same random character"):
+    val a = knight_f.Create_randomize(Random(7))
+    val b = Knight_Factory().Create_randomize(Random(7))
+    assertEquals(a.get_health, b.get_health)
+    assertEquals(a.get_defense, b.get_defense)
+    assertEquals(a.get_inventory.size, b.get_inventory.size)
+    assertEquals(a.get_weapon.get.name, b.get_weapon.get.name)
