@@ -309,9 +309,11 @@ class GameController extends Observer:
       if enemies_list.isEmpty then
         who_won = Some(true)
         set_state(new Final_Phase)
+        println("Game over: the players won")
       else if players_list.forall(_.get_List_Units.isEmpty) then
         who_won = Some(false)
         set_state(new Final_Phase)
+        println("Game over: the players won")
 
 
   /** It changes the actual state variable of the GameProgram for the given one.
