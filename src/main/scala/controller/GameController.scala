@@ -64,7 +64,7 @@ class GameController extends Observer with Unit_Factory_Client:
    *
    * By default, is set as a Knight_Factory().
    * */
-  private var character_factory: Abstract_Character_Factory = Knight_Factory()
+  private var character_factory: Characters_Factories = Knight_Factory()
 
   /** Getter for the who_won variable.
    *
@@ -190,7 +190,7 @@ class GameController extends Observer with Unit_Factory_Client:
      *
      * @param f A character factory.
      * */
-  def set_character_factory(f: Abstract_Character_Factory): scala.Unit =
+  def set_character_factory(f: Characters_Factories): scala.Unit =
       character_factory = f
 
   /** Setter for the random variable.
@@ -472,7 +472,7 @@ class GameController extends Observer with Unit_Factory_Client:
    * @param player The Player.
    * @return The created Character.
    */
-  def create_default_character(f: Abstract_Character_Factory, player: Players): Character =
+  def create_default_character(f: Characters_Factories, player: Players): Character =
     val c = f.Create()
     add_units_to_player(player, c)
     c
@@ -530,7 +530,7 @@ class GameController extends Observer with Unit_Factory_Client:
       e)
 
   /** The factories of every character class, used to create random characters. */
-  private val character_classes: List[Abstract_Character_Factory] =
+  private val character_classes: List[Characters_Factories] =
     List(Knight_Factory(), Archer_Factory(), Thieve_Factory(), Black_Mage_Factory(), White_Mage_Factory())
 
 

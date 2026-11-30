@@ -28,7 +28,7 @@ trait Unit_Factory_Client:
    * @param player The Player.
    * @return The created Character.
    */
-  def create_default_character(f: Abstract_Character_Factory, player: Players): Character
+  def create_default_character(f: Characters_Factories, player: Players): Character
 
   /** Creates a Character with the current character factory.
    *

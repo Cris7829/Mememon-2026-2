@@ -17,12 +17,12 @@ class Player_Factory:
    */
   protected var name: String = "Player"
 
-  /** A variable of a list of Abstract_Character_Factory, so when the player is created, it can
+  /** A variable of a list of Characters_Factories, so when the player is created, it can
    * have characters in his list.
    *
    * By default, is empty.
    */
-  protected val character_factories: ListBuffer[Abstract_Character_Factory] = ListBuffer()
+  protected val character_factories: ListBuffer[Characters_Factories] = ListBuffer()
 
   /** A setter for the "name" variable.
    *
@@ -31,19 +31,19 @@ class Player_Factory:
   def set_name(x: String): scala.Unit =
     name = x
 
-  /** Add the given Abstract_Character_Factory to the list.
+  /** Add the given Characters_Factories to the list.
    *
-   * @param x The new Abstract_Character_Factory.
+   * @param x The new Characters_Factories.
    */
-  def add_character_factory(x: Abstract_Character_Factory): scala.Unit =
+  def add_character_factory(x: Characters_Factories): scala.Unit =
     character_factories += x
 
-  /** It the given Abstract_Character_Factory is in the character_factories list, the method
+  /** It the given Characters_Factories is in the character_factories list, the method
    * removes from it. Otherwise, does nothing.
    *
-   * @param x The  Abstract_Character_Factory.
+   * @param x The  Characters_Factories.
    */
-  def remove_character_factory(x: Abstract_Character_Factory): scala.Unit =
+  def remove_character_factory(x: Characters_Factories): scala.Unit =
     if character_factories.contains(x) then
       character_factories -= x
 

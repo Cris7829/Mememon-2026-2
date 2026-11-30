@@ -10,7 +10,7 @@ import scala.collection.mutable.ListBuffer
 
 
 /** An abstract class for any factories that creates any Character class.*/
-abstract class Abstract_Character_Factory extends Abstract_Unit_Factory with Usable_Factories_Client:
+abstract class Abstract_Character_Factory extends Abstract_Unit_Factory with Usable_Factories_Client with Characters_Factories:
 
    /** The armaments that the characters created by this factory can equip. */
    val allowed_armaments: List[Armament_Factory]
