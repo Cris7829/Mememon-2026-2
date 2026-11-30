@@ -351,11 +351,21 @@ class Game_Program_test extends FunSuite:
     assert(!controller.do_action(knight, Attack(), enemy))
     assert(controller.get_last_error.get.contains("phase"))
 
-  test("Starting a game without enemies ends it immediately"):
+  test("Starting a game without enemies generates a random enemy"):
     player.add_units(knight)
     controller.add_players(player)
     controller.Start_Game()
-    assertEquals(controller.get_who_won, Some(true))
+    assertEquals(controller.get_enemies_list().size, 1)
+    assertEquals(controller.get_who_won, None)
+    assert(controller.get_who_turn.isDefined)
+
+  test("Starting an empty game generates a random player with one character and a random enemy"):
+    controller.set_random(Random(5))
+    controller.Start_Game()
+    assertEquals(controller.get_players_list().size, 1)
+    assertEquals(controller.get_players_list().head.get_List_Units.size, 1)
+    assertEquals(controller.get_enemies_list().size, 1)
+    assertEquals(controller.get_who_won, None)
 
   test("create_default_enemy creates an enemy with the default stats and adds it to the game"):
     val e = controller.create_default_enemy()
