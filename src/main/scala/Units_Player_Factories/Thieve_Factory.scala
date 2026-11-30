@@ -3,6 +3,8 @@ package Units_Player_Factories
 import Entities.*
 import Actions.*
 
+import Usable_Factories.*
+
 /** A Class representing the factory of the Thieve class.
  *
  * In the method Create, created the class, and takes the variables as parameter.
@@ -10,6 +12,11 @@ import Actions.*
  * @constructor creates a factory that have the default values in the variables.
  * */
 class Thieve_Factory extends Abstract_Character_Factory:
+
+  /** The thief can equip swords and daggers. */
+  override val allowed_armaments: List[Armament_Factory] =
+    List(Sword_Factory(), Dagger_Factory())
+    
   /** A variable for the name of the Thieve that will be created.
    *
    * By default, it's set as "Thieve".
@@ -51,3 +58,5 @@ class Thieve_Factory extends Abstract_Character_Factory:
       x.Do(Equip_Weapon(), w)
 
     x
+
+

@@ -2,6 +2,7 @@ package cl.uchile.dcc
 package Units_Player_Factories
 import Entities.*
 import Actions.*
+import Usable_Factories.*
 
 /** A Class representing the factory of the Archer class.
  *
@@ -10,6 +11,11 @@ import Actions.*
  * @constructor creates a factory that have the default values in the variables.
  * */
 class Archer_Factory extends Abstract_Character_Factory:
+
+  /** The archer can equip swords, bows and wands. */
+  override val allowed_armaments: List[Armament_Factory] =
+    List(Sword_Factory(), Bow_Factory(), Wand_Factory())
+    
   /** A variable for the name of the Archer that will be created.
    *
    * By default, it's set as "Archer".
@@ -50,6 +56,3 @@ class Archer_Factory extends Abstract_Character_Factory:
       x.Do(Equip_Weapon(), w)
 
    x
-  
-  
-  

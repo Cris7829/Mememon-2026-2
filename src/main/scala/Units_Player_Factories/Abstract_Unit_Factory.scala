@@ -80,3 +80,6 @@ abstract class Abstract_Unit_Factory extends Unit_Factory:
     set_health(health_range.roll(r))
     set_defense(defense_range.roll(r))
     set_weight(weight_range.roll(r))
+  
+
+    

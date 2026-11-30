@@ -3,6 +3,7 @@ package Units_Player_Factories
 import Entities.*
 
 import Actions.Equip_Weapon
+import Usable_Factories.*
 /** A Class representing the factory of the Black_Mage class.
  *
  * In the method Create, created the class, and takes the variables as parameter.
@@ -10,6 +11,11 @@ import Actions.Equip_Weapon
  * @constructor creates a factory that have the default values in the variables.
  * */
 class Black_Mage_Factory extends Abstract_Magic_Factory:
+
+  /** The black mage can equip daggers, wands and canes. */
+  override val allowed_armaments: List[Armament_Factory] =
+    List(Dagger_Factory(), Wand_Factory(), Cane_Factory())
+    
   /** A variable for the name of the Black_Mage that will be created.
    *
    * By default, it's set as "Black Mage".

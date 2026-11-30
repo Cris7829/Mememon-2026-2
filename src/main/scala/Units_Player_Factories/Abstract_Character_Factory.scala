@@ -5,10 +5,20 @@ import Entities.*
 import Usable_Factories.Usable_Factory
 import scala.collection.mutable.ListBuffer
 import Usable_Factories.*
+import scala.util.Random
+import scala.collection.mutable.ListBuffer
 
 
 /** An abstract class for any factories that creates any Character class.*/
 abstract class Abstract_Character_Factory extends Abstract_Unit_Factory with Usable_Factories_Client:
+
+   /** The armaments that the characters created by this factory can equip. */
+   val allowed_armaments: List[Armament_Factory]
+
+   /** The factories of the potions that a random character can receive. */
+   private val random_potions: List[() => Potion_Factory] =
+      List(() => Healing_Factory(), () => Strength_Player_Factory(),
+         () => Mana_Factory(), () => Magic_Strength_Factory())
 
    /** A variable for the inventory of the Character that will be created.
     *
@@ -24,7 +34,7 @@ abstract class Abstract_Character_Factory extends Abstract_Unit_Factory with Usa
     * By default, it doesn't have any equipped.
     * */
    protected var armament: Option[Armament_Factory] = None
-   
+
    /** A setter for the "armament" variable.
     *
     * @param x The new Armament factory.
@@ -43,6 +53,23 @@ abstract class Abstract_Character_Factory extends Abstract_Unit_Factory with Usa
     * @return A Character.
     */
    def Create(): Character
+
+
+   /** Creates a character with random stats within the ranges of the factory, a random weapon
+    * allowed for its class and between 0 and 2 random potions in its inventory.
+    *
+    * @param r The random generator to use.
+    * @return The created character.
+    */
+   def Create_randomize(r: Random): Character =
+      randomize(r)
+      set_armament(allowed_armaments(r.nextInt(allowed_armaments.size)))
+      inventory = ListBuffer()
+      for _ <- 1 to r.nextInt(3) do
+         add_to_inventory(random_potions(r.nextInt(random_potions.size))())
+      Create()
+
+
 
 
 

@@ -2,6 +2,7 @@ package cl.uchile.dcc
 package Units_Player_Factories
 import Entities.*
 import Actions.*
+import Usable_Factories.*
 
 /** A Class representing the factory of the White_Mage class.
  *
@@ -10,6 +11,12 @@ import Actions.*
  * @constructor creates a factory that have the default values in the variables.
  * */
 class White_Mage_Factory extends Abstract_Magic_Factory:
+
+
+  /** The white mage can equip bows, wands and canes. */
+  override val allowed_armaments: List[Armament_Factory] =
+    List(Bow_Factory(), Wand_Factory(), Cane_Factory())
+    
   /** A variable for the name of the White_Mage that will be created.
    *
    * By default, it's set as "Black Mage".
@@ -55,3 +62,4 @@ class White_Mage_Factory extends Abstract_Magic_Factory:
       x.Do(Equip_Weapon(), w)
 
     x
+

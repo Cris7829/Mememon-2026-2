@@ -10,6 +10,9 @@ import Usable_Factories.*
  * instead of calling their constructors directly.*/
 trait Usable_Factories_Client:
 
+  /** The armaments that the characters created by this factory can equip. */
+  val allowed_armaments: List[Armament_Factory]
+
   /** A setter for the "armament" variable.
    *
    * @param x The new Armament factory.
@@ -24,7 +27,8 @@ trait Usable_Factories_Client:
 
   /** It creates and returns a Character class.
    *
-   * It uses the Usable_Factories as parameters to create the Character.
+   * It uses the Usable_Factories to create an Armament or Potion to be added into
+   * the inventory of the created Character.
    *
    * @return A Character.
    */

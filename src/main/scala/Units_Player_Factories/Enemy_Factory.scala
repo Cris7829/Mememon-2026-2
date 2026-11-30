@@ -68,3 +68,13 @@ class Enemy_Factory extends Abstract_Unit_Factory:
   override def randomize(r: Random): scala.Unit =
     super.randomize(r)
     set_attack(attack_range.roll(r))
+
+
+  /** Creates an enemy with random health, defense, weight and attack within the ranges of the factory.
+   *
+   * @param r The random generator.
+   * @return The Enemy created.
+   */
+  override def Create_randomize(r: Random): Enemy =
+    randomize(r)
+    Create()  
