@@ -17,7 +17,7 @@ class Knight_Factory extends Abstract_Character_Factory:
   override val allowed_armaments: List[Armament_Factory] =
     List(Sword_Factory(), Dagger_Factory(), Bow_Factory())
     
-  /** A variable for the name of the Archer that will be created.
+  /** A variable for the name of the Knight that will be created.
    *
    * By default, it's set as "Knight".
    */

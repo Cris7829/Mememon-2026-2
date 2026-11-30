@@ -14,7 +14,7 @@ trait Usable_Armament extends Utilizable:
   /** Value for the name of the Usable_Armament.*/
   val name: String
 
-  /** Value for the name of the Usable_Armament.*/
+  /** Value for the weight of the Usable_Armament.*/
   val weight: Int
 
   /** Getter for the owner of the Usable_Armament.*/
@@ -25,7 +25,17 @@ trait Usable_Armament extends Utilizable:
    * @return The current attack points.
    */
   def get_attack_points: Int
+
+  /** Retrieves the magic attack points of the armament.
+   *
+   * @return The magic attack points.
+   */
   def get_magic_attack_points: Int
+
+  /** Sets the attack points of the armament.
+   *
+   * @param x The new attack points.
+   */
   def set_attack_points(x:Int):scala.Unit
 
 

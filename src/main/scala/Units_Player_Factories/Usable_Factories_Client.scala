@@ -19,9 +19,9 @@ trait Usable_Factories_Client:
    */
   def set_armament(x: Armament_Factory): scala.Unit
 
-  /** A setter for the "armament" variable.
+  /** Adds the given Usable_Factory to the inventory.
    *
-   * @param x The new Armament factory.
+   * @param x The Usable_Factory.
    */
   def add_to_inventory(x: Usable_Factory): scala.Unit
 

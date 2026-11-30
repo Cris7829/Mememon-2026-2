@@ -41,9 +41,9 @@ abstract class Abstract_Character_Factory extends Abstract_Unit_Factory with Usa
     */
    def set_armament(x: Armament_Factory): scala.Unit = armament = Some(x)
 
-   /** A setter for the "armament" variable.
+   /** Adds the given Usable_Factory to the inventory.
     *
-    * @param x The new Armament factory.
+    * @param x The Usable_Factory.
     */
    def add_to_inventory(x: Usable_Factory): scala.Unit = inventory += x
 
