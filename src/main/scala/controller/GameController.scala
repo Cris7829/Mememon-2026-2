@@ -19,7 +19,7 @@ import Units_Player_Factories.{Player_Factory, *}
  * It works directly with Players, Units , Actions, Panels and Turn_program. Uses this last one
  * to calculate and to use actions.
  */
-class GameController extends Observer:
+class GameController extends Observer with Unit_Factory_Client:
 
   /** Represents "time", it is used into turn program, it's the value that it's added into each
    * Unit whenever no Unit of the game has a turn yet.*/
@@ -45,6 +45,36 @@ class GameController extends Observer:
 
   /** A variable that has the panels of the Game.*/
   private val panels:ListBuffer[Panel]= ListBuffer()
+
+  /** Variable with the Random class the functionality created by scala to implement random numbers. */
+  private var random: Random = Random()
+
+  /** An Option variable, Some(true) means the players have won, Some(false) means the enemies have won, None if
+   * the game still on.
+   * */
+  private var who_won: Option[Boolean] = None
+
+  /** A variable for an enemy_factory.
+   *
+   * By default, is set as a default Enemy_Factory.
+   * */
+  private var enemy_factory: Enemy_Factory = Enemy_Factory()
+
+  /** A variable for a Character factory.
+   *
+   * By default, is set as a Knight_Factory().
+   * */
+  private var character_factory: Abstract_Character_Factory = Knight_Factory()
+
+  /** Getter for the who_won variable.
+   *
+   * Some(true) means the players have won, Some(false) means the enemies have won, None if
+   * the game still on.
+   *
+   * @return the variable.
+   * */
+  def get_who_won: Option[Boolean] = who_won
+  
 
   /** Getter for the last error variable.
    *
@@ -148,6 +178,26 @@ class GameController extends Observer:
     if turns_program.get_sorted_Seq.nonEmpty then
       Some(turns_program.get_sorted_Seq.head._1)
     else None
+
+
+    /** Set the given Enemy_Factory into the enemy_factory variable.
+     *
+     * @param f An enemy factory.
+     * */
+  def set_enemy_factory(f: Enemy_Factory): scala.Unit = enemy_factory = f
+
+    /** Set the given Abstract_Character_Factory into the character_factory variable.
+     *
+     * @param f A character factory.
+     * */
+  def set_character_factory(f: Abstract_Character_Factory): scala.Unit =
+      character_factory = f
+
+  /** Setter for the random variable.
+   *
+   * @param r The new Random class.
+   * */
+  def set_random(r: Random): scala.Unit = random = r    
 
   /** Delegates to the current phase of the game: it sends the information
    * of the GameController into the current state that is on and the player that is trying to be added.
@@ -280,21 +330,7 @@ class GameController extends Observer:
     remove_Unit_panel(x)
     remove_enemy(x)
     verify_end()
-
-
-  /** An Option variable, Some(true) means the players have won, Some(false) means the enemies have won, None if
-   * the game still on.
-   * */
-  private var who_won:Option[Boolean] = None
-
-  /** Getter for the who_won variable.
-   *
-   * Some(true) means the players have won, Some(false) means the enemies have won, None if
-   * the game still on.
-   *
-   * @return the variable.
-   * */
-  def get_who_won:Option[Boolean] = who_won
+  
 
   /** It checks if the enemies or the player's unit lists for every player are empty.
    *
@@ -410,33 +446,7 @@ class GameController extends Observer:
         last_error = Some(e.getMessage)
         println(s"Action failed: ${e.getMessage}")
         default
-
-  /** A variable for an enemy_factory.
-   *
-   * By default, is set as a default Enemy_Factory.
-   * */
-  private var enemy_factory: Enemy_Factory = Enemy_Factory()
-
-  /** A variable for a Character factory.
-   *
-   * By default, is set as a Knight_Factory().
-   * */
-  private var character_factory: Abstract_Character_Factory = Knight_Factory()
-
-  /** Set the given Enemy_Factory into the enemy_factory variable.
-   *
-   * @param f An enemy factory.
-   * */
-  def set_enemy_factory(f: Enemy_Factory): scala.Unit = enemy_factory = f
-
-  /** Set the given Abstract_Character_Factory into the character_factory variable.
-   *
-   * @param f A character factory.
-   * */
-  def set_character_factory(f: Abstract_Character_Factory): scala.Unit =
-    character_factory = f
-
-
+  
   /** Creates an Enemy using the default variables.
    *
    * @return The Enemy created.
@@ -486,16 +496,7 @@ class GameController extends Observer:
     val p = f.Create()
     add_players(p)
     p
-
-
-  /** Variable with the Random class the functionality created by scala to implement random numbers.*/
-  private var random: Random = Random()
-
-  /** Setter for the random variable.
-   *
-   * @param r The new Random class.
-   * */
-  def set_random(r: Random): scala.Unit = random = r
+  
 
   /** Creates a player with the given number of characters and adds it to the game.
    *

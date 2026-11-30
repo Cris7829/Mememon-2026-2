@@ -24,7 +24,7 @@ abstract class Abstract_Character_Factory extends Abstract_Unit_Factory:
     * By default, it doesn't have any equipped.
     * */
    protected var armament: Option[Armament_Factory] = None
-
+   
    /** A setter for the "armament" variable.
     *
     * @param x The new Armament factory.
